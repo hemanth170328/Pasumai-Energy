@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasumai Energy | Green Energy Solutions</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #071b13;
+    font-size: 16.5px;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Fraunces', serif;
+}
+
+/* BACKGROUND VIDEO */
+
+#backgroundVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 25, 14, 0.48);
+    z-index: -2;
+}
+
+/* NAVIGATION */
+
+header {
+    height: 86px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    color: #174d30;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #57935c;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    color: #285b39;
+    padding: 11px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #174d30;
+    color: white;
+}
+
+.portal-nav-btn {
+    border: 1.5px solid #174d30 !important;
+    background: #eef9eb !important;
+    color: #174d30 !important;
+}
+
+.portal-nav-btn:hover,
+.portal-nav-btn.logged-in {
+    background: #174d30 !important;
+    color: #ffffff !important;
+}
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #174d30;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+
+main {
+    padding-top: 86px;
+    min-height: 100vh;
+}
+
+.home-section {
+    min-height: calc(100vh - 86px);
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+}
+
+.home-content {
+    max-width: 800px;
+    animation: fadeUp 1s ease;
+}
+
+.home-content .tag {
+    font-family: 'Inter', sans-serif;
+    color: #b8f29b;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.home-content h1 {
+    font-size: clamp(46px, 7.2vw, 86px);
+    line-height: 1.07;
+    margin: 22px 0;
+    font-weight: 700;
+}
+
+.home-content h1 span {
+    color: #a7e879;
+}
+
+.home-content p {
+    font-family: 'Inter', sans-serif;
+    font-size: 18.5px;
+    color: #e0e9e1;
+    line-height: 1.85;
+    max-width: 620px;
+}
+
+/* PANELS */
+
+.content-panel {
+    display: none;
+    width: min(1100px, 90%);
+    margin: 45px auto;
+    padding: 48px;
+    border-radius: 22px;
+    background: rgba(238, 249, 235, 0.92);
+    color: #173e28;
+    backdrop-filter: blur(14px);
+    animation: fadeUp 0.55s ease;
+    min-height: 70vh;
+}
+
+.content-panel.active {
+    display: block;
+}
+
+.panel-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.panel-heading .small-title {
+    font-family: 'Inter', sans-serif;
+    color: #4b8c4d;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.panel-heading h2 {
+    font-size: clamp(33px, 5vw, 48px);
+    margin-top: 10px;
+    color: #174d30;
+    font-weight: 700;
+}
+
+.panel-heading p {
+    font-family: 'Inter', sans-serif;
+    color: #617366;
+    margin-top: 12px;
+    font-size: 16.5px;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about-block {
+    margin-bottom: 38px;
+}
+
+.about-block h3 {
+    color: #28633b;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.about-block p {
+    color: #53685a;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.about-list {
+    padding-left: 22px;
+    color: #53685a;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.scope-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 650px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.scope-table th {
+    background: #174d30;
+    color: white;
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scope-table td {
+    padding: 15px;
+    border-bottom: 1px solid #d8e5d8;
+    color: #405b47;
+    font-size: 15px;
+}
+
+/* ROADMAP */
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.roadmap-card {
+    background: white;
+    border-radius: 15px;
+    padding: 26px;
+    border-left: 5px solid #65a64d;
+}
+
+.roadmap-card h3 {
+    color: #27613a;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.roadmap-card p {
+    color: #596e5d;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* FACULTY */
+
+.faculty-category {
+    margin: 35px 0 20px;
+    color: #28633b;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.faculty-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    padding-top: 0;
+    padding-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.faculty-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.faculty-image-container {
+    width: 100%;
+    height: 255px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.faculty-image-container img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+    background: #ffffff;
+}
+
+.faculty-card h3 {
+    color: #174d30;
+    font-size: 17.5px;
+    font-weight: 700;
+    margin: 16px 8px 5px;
+}
+
+.faculty-card p {
+    font-family: 'Inter', sans-serif;
+    color: #729078;
+    font-size: 13.5px;
+}
+
+/* PROFILE & LOGIN MODALS */
+
+.profile-modal,
+.login-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,0.72);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.profile-modal.show,
+.login-modal.show {
+    display: flex;
+}
+
+.profile-content,
+.login-content {
+    width: min(540px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    color: #174d30;
+    border-radius: 18px;
+    padding: 36px 32px;
+    text-align: center;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-photo-wrap {
+    width: 155px;
+    height: 185px;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid #e3efe3;
+    box-shadow: 0 6px 18px rgba(23, 77, 48, 0.12);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.profile-photo-wrap img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+    background: #ffffff;
+}
+
+.profile-content h2,
+.login-content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+#profileRole,
+.login-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #4b8c4d;
+    font-size: 14.5px;
+}
+
+#profileBio {
+    font-family: 'Inter', sans-serif;
+    color: #617366;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-top: 14px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #174d30;
+}
+
+.login-form {
+    width: 100%;
+    margin-top: 18px;
+    text-align: left;
+}
+
+.login-form label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #174d30;
+    margin-top: 12px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 6px;
+    border: 1px solid #cbdaca;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #173e28;
+    outline: none;
+}
+
+.login-form input:focus {
+    border-color: #174d30;
+}
+
+.password-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.password-field-wrap input {
+    margin-top: 0;
+    padding-right: 72px;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 10px;
+    border: none;
+    background: #eef9eb;
+    color: #174d30;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.toggle-password-btn:hover {
+    background: #d7efd2;
+}
+
+.login-submit-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #174d30;
+    color: white;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+    background: #246b44;
+}
+
+.login-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.secondary-action-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 18px;
+    border: 1.5px solid #174d30;
+    border-radius: 25px;
+    background: #eef9eb;
+    color: #174d30;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.secondary-action-btn:hover:not(:disabled) {
+    background: #d9f1d4;
+}
+
+.auth-link-row {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.auth-text-link {
+    background: none;
+    border: none;
+    color: #174d30;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-text-link:hover {
+    color: #4b8c4d;
+}
+
+#loginError,
+#forgotStatus {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.5;
+}
+
+#loginError {
+    color: #b42318;
+}
+
+/* CONTACT & RESTRICTED LEADERSHIP PORTAL */
+
+.contact-info {
+    text-align: center;
+    color: #53685a;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 30px auto 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: 1px solid #cbdaca;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #173e28;
+    background: white;
+    outline: none;
+}
+
+.contact-form textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #174d30;
+    color: white;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#formStatus {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #174d30;
+}
+
+/* Strictly hidden from public visitors unless logged in as Director or Shareholder */
+.leadership-restricted-area {
+    display: none;
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 2px dashed #c7dec7;
+}
+
+.leadership-restricted-area.visible {
+    display: block;
+}
+
+.portal-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.portal-top-bar h3 {
+    color: #174d30;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.portal-badge {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: #4b8c4d;
+    font-weight: 600;
+}
+
+.portal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.portal-btn {
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1px solid #174d30;
+    background: white;
+    color: #174d30;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.portal-btn.active-tab {
+    background: #174d30;
+    color: white;
+}
+
+.portal-btn.danger {
+    border-color: #b42318;
+    color: #b42318;
+}
+
+.sub-section-title {
+    color: #28633b;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 26px 0 14px;
+}
+
+/* ACCOUNT SETTINGS CARD */
+
+.account-settings-card {
+    display: none;
+    background: white;
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 28px;
+    border-left: 5px solid #174d30;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.account-settings-card.open {
+    display: block;
+}
+
+.account-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.account-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #174d30;
+    margin-bottom: 6px;
+}
+
+.account-field input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cbdaca;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: #173e28;
+    outline: none;
+}
+
+.account-field input:focus {
+    border-color: #174d30;
+}
+
+.account-field .password-field-wrap {
+    margin-top: 0;
+}
+
+.account-field .password-field-wrap input {
+    padding-right: 72px;
+}
+
+.account-save-row {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.account-save-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    background: #174d30;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#accountSettingsStatus {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.inbox-list {
+    display: grid;
+    gap: 16px;
+}
+
+.enquiry-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    border-left: 5px solid #174d30;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.enquiry-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.enquiry-subject {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #174d30;
+}
+
+.enquiry-date {
+    font-size: 12.5px;
+    color: #6b8272;
+}
+
+.enquiry-sender {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4b8c4d;
+    margin-bottom: 10px;
+}
+
+.enquiry-message {
+    font-size: 14.5px;
+    color: #405b47;
+    line-height: 1.75;
+    white-space: pre-wrap;
+}
+
+.empty-box {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    color: #617366;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: white;
+    font-size: 13.5px;
+    background: rgba(0,0,0,0.35);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .faculty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .account-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-panel {
+        padding: 32px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 86px;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        background: white;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav button {
+        width: 100%;
+    }
+
+    .home-section {
+        padding: 50px 7%;
+    }
+
+    .content-panel {
+        width: 94%;
+        padding: 26px 18px;
+        margin: 25px auto;
+    }
+
+    .faculty-grid,
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-image-container {
+        height: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video id="backgroundVideo" autoplay muted loop playsinline>
+    <source src="videos/Wind_turbines_rotating_on_hills_8ab643a3%20%281%29.mp4" type="video/mp4">
+    Your browser does not support video.
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">
+        PASUMAI ENERGY
+        <span>GREEN ENERGY SOLUTIONS</span>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+    <nav id="navigation">
+        <button class="active" data-panel="home">Home</button>
+        <button data-panel="about">About Us</button>
+        <button data-panel="faculties">Faculties</button>
+        <button data-panel="contact">Contact</button>
+        <button type="button" class="portal-nav-btn" id="portalNavBtn" onclick="handlePortalButtonClick()">
+            Leadership Login
+        </button>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="home-section" id="home">
+    <div class="home-content">
+        <div class="tag">Clean energy. Sustainable future.</div>
+
+        <h1>
+            POWERING A<br>
+            <span>GREENER TOMORROW</span>
+        </h1>
+
+        <p>
+            Building India's green hydrogen ecosystem through sustainable
+            energy solutions, advanced fuel cell systems and renewable
+            energy integration.
+        </p>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="content-panel" id="about">
+
+    <div class="panel-heading">
+        <div class="small-title">Who we are</div>
+        <h2>About Pasumai Energy</h2>
+        <p>Building a sustainable future through green hydrogen technology.</p>
+    </div>
+
+    <div class="about-block">
+        <h3>Our Company</h3>
+        <p>
+            Pasumai Energy Pvt Ltd specializes in the complete green
+            hydrogen value chain, focusing on electrolyzer development,
+            hydrogen storage, fuel cell systems, electric vehicle
+            retrofitting and renewable energy integration.
+        </p>
+    </div>
+
+    <div class="about-block">
+        <h3>Our Vision</h3>
+        <p>
+            To power India's green future as the leading innovator in
+            green hydrogen ecosystems, delivering sustainable energy
+            solutions that drive the nation toward net-zero emissions
+            by 2070.
+        </p>
+    </div>
+
+    <div class="about-block">
+        <h3>Our Mission</h3>
+        <ul class="about-list">
+            <li>
+                <strong>Electrolyzers & Fuel Cell Systems:</strong>
+                Affordable, scalable electrolyzers and fuel cell systems
+                up to 100 kW for industry and transportation.
+            </li>
+            <li>
+                <strong>Sustainable Electric Mobility:</strong>
+                Fuel-cell retrofitting to extend the range and reliability
+                of electric vehicles.
+            </li>
+            <li>
+                <strong>Renewable Energy & Hydrogen Storage:</strong>
+                Integrating renewable energy with hydrogen storage for
+                reliable clean power.
+            </li>
+        </ul>
+    </div>
+
+    <div class="about-block">
+        <h3>Our Core Competencies</h3>
+
+        <div class="table-wrap">
+            <table class="scope-table">
+                <thead>
+                    <tr>
+                        <th>Core Competency</th>
+                        <th>Technical Scope</th>
+                        <th>Capacity</th>
+                        <th>Applications</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Electrolyzer Development</td>
+                        <td>PEM & Alkaline electrolyzers</td>
+                        <td>Up to 100 kW</td>
+                        <td>Industrial H₂ production</td>
+                    </tr>
+                    <tr>
+                        <td>Hydrogen Storage</td>
+                        <td>350/700 bar & Metal hydride</td>
+                        <td>100 kg+ H₂</td>
+                        <td>Stationary & Mobile</td>
+                    </tr>
+                    <tr>
+                        <td>Fuel Cell Systems</td>
+                        <td>PEM fuel cells</td>
+                        <td>Up to 100 kW</td>
+                        <td>Power generation, EV</td>
+                    </tr>
+                    <tr>
+                        <td>EV Retrofitting</td>
+                        <td>Fuel cell range extenders</td>
+                        <td>10–50 kW</td>
+                        <td>2/3-wheelers, cars</td>
+                    </tr>
+                    <tr>
+                        <td>Renewable Integration</td>
+                        <td>Solar-H₂ hybrid systems</td>
+                        <td>50–100 kW</td>
+                        <td>Off-grid power</td>
+                    </tr>
+                    <tr>
+                        <td>Consultancy Services</td>
+                        <td>System design, feasibility studies</td>
+                        <td>End-to-end</td>
+                        <td>Industry partners</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="about-block">
+        <h3>Our Roadmap</h3>
+
+        <div class="roadmap-grid">
+            <div class="roadmap-card">
+                <h3>2026</h3>
+                <p>
+                    10 kW PEM prototype (TRL 6), 1 kg/h hydrogen test
+                    facility in Vellore, ₹5 crore seed funding target
+                    and three consultancy projects.
+                </p>
+            </div>
+
+            <div class="roadmap-card">
+                <h3>2027</h3>
+                <p>
+                    50 kW electrolyzer launch, ten electric autos with
+                    5 kW fuel cells, two solar partnerships and
+                    ₹2 crore revenue target.
+                </p>
+            </div>
+
+            <div class="roadmap-card">
+                <h3>2028</h3>
+                <p>
+                    100 kW electrolyzer production line, 1 MW hydrogen
+                    supply target, first export to Sri Lanka or Nepal
+                    and ₹25 crore Series A target.
+                </p>
+            </div>
+
+            <div class="roadmap-card">
+                <h3>2029–2030</h3>
+                <p>
+                    50 MW annual hydrogen capacity, 100+ EV retrofits,
+                    ₹100 crore revenue target and carbon certification.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- FACULTIES -->
+<section class="content-panel" id="faculties">
+
+    <div class="panel-heading">
+        <div class="small-title">The people behind our vision</div>
+        <h2>Our Leadership</h2>
+        <p>Meet the directors and shareholders of Pasumai Energy.</p>
+    </div>
+
+    <h3 class="faculty-category">Board of Directors</h3>
+
+    <div class="faculty-grid">
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Dr. Ganesan Pandian','Director','Dr. Ganesan Pandian is spearheading the indigenous development and manufacturing of Anion Exchange Membranes (AEM) and electrolyzer technologies for green hydrogen production, with a strong focus on cost reduction, scalable membrane fabrication, indigenous electrode development, and performance optimization for commercial applications. His technological contributions extend to electrochemical energy systems, including fuel cells, metal–air batteries, and advanced energy storage technologies.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/ganesan.jpg" alt="Dr. Ganesan Pandian">
+            </div>
+            <h3>Dr. Ganesan Pandian</h3>
+            <p>Director</p>
+        </div>
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Dr. J. Florence Gnana Poovathy','Director','Dr. J. Florence Gnana Poovathy is a passionate researcher and academician specializing in Electric Vehicles, Battery Management Systems (BMS), Artificial Intelligence, and Fuel Cell Technologies. With strong expertise in interdisciplinary research and technology development, she focuses on developing innovative and sustainable energy solutions. Her research interests include intelligent battery systems, energy management, hydrogen technologies, and AI-driven solutions for next-generation mobility. As a Director of Pasumai Energy Pvt. Ltd., she is committed to bridging academic research and industrial innovation to advance a smarter, cleaner, and sustainable energy future.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/florence.jpg" alt="Dr. J. Florence Gnana Poovathy">
+            </div>
+            <h3>Dr. J. Florence Gnana Poovathy</h3>
+            <p>Director</p>
+        </div>
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Dr. Sujoy Sarkar','Founder & Director','Founder & Director at Pasumai Energy Pvt. Ltd., driving strategic initiatives in renewable energy, hydrogen technologies, battery innovation, and sustainable energy solutions.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/sujoy sarkar.jpg" alt="Dr. Sujoy Sarkar">
+            </div>
+            <h3>Dr. Sujoy Sarkar</h3>
+            <p>Founder &amp; Director</p>
+        </div>
+
+    </div>
+
+    <h3 class="faculty-category">Shareholders</h3>
+
+    <div class="faculty-grid">
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Dr. Sreekanth Manavalla','Shareholder','Professor in the School of Mechanical Engineering at VIT Chennai with a Ph.D. from IIT Madras, 20+ years of teaching experience, and 4 years of industry experience.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/sreekanth.jpg" alt="Dr. Sreekanth Manavalla">
+            </div>
+            <h3>Dr. Sreekanth Manavalla</h3>
+            <p>Shareholder</p>
+        </div>
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Siva Kumar','Shareholder','Shareholder at Pasumai Energy Pvt Ltd supporting sustainable energy innovation and green hydrogen initiatives.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/siva kumar.jpg" alt="Siva Kumar">
+            </div>
+            <h3>Siva Kumar</h3>
+            <p>Shareholder</p>
+        </div>
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Dr. C. Buvanesh','Shareholder','Dr. C. Buvanesh leads the business management, financial planning and strategic development initiatives at Pasumai Energy Private Limited. He oversees financial management, business development and corporate administration. His focus is on transforming innovative hydrogen and clean-energy technologies into commercially viable business solutions.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/bhuvanesh.jpg" alt="Dr. C. Buvanesh">
+            </div>
+            <h3>Dr. C. Buvanesh</h3>
+            <p>Shareholder</p>
+        </div>
+
+        <div class="faculty-card"
+             role="button"
+             tabindex="0"
+             onclick="showProfile('Sivanesan','Shareholder','Shareholder at Pasumai Energy Pvt Ltd supporting sustainable energy innovation and green hydrogen initiatives.', this)"
+             onkeydown="if(event.key==='Enter'||event.key===' ') this.click()">
+            <div class="faculty-image-container">
+                <img src="images/sivanesan.jpg" alt="Sivanesan">
+            </div>
+            <h3>Sivanesan</h3>
+            <p>Shareholder</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="content-panel" id="contact">
+
+    <div class="panel-heading">
+        <div class="small-title">Get in touch</div>
+        <h2>Contact Us</h2>
+        <p>Let's work together towards a greener future.</p>
+    </div>
+
+    <div class="contact-info">
+        <p>For enquiries about green hydrogen, fuel cells, EV retrofitting
+        and renewable energy solutions, contact our team.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+        <input type="text" id="contactName" placeholder="Your Name" required>
+        <input type="email" id="contactEmail" placeholder="Your Email" required>
+        <input type="text" id="contactSubject" placeholder="Subject" required>
+        <textarea id="contactMessage" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Enquiry</button>
+        <p id="formStatus" aria-live="polite"></p>
+    </form>
+
+    <!-- STRICTLY VISIBLE ONLY WHEN LOGGED IN AS A DIRECTOR OR SHAREHOLDER -->
+    <div class="leadership-restricted-area" id="leadershipRestrictedArea" aria-hidden="true">
+        <div class="portal-top-bar">
+            <div>
+                <h3>Leadership Dashboard</h3>
+                <span class="portal-badge" id="portalSessionInfo"></span>
+            </div>
+            <div class="portal-actions">
+                <button type="button" class="portal-btn" id="toggleAccountBtn" onclick="toggleAccountSettings()">Account Settings</button>
+                <button type="button" class="portal-btn" onclick="renderLeadershipPortal()">Refresh</button>
+                <button type="button" class="portal-btn danger" onclick="clearEnquiriesInbox()">Clear Enquiries</button>
+                <button type="button" class="portal-btn" onclick="logoutLeadership()">Logout</button>
+            </div>
+        </div>
+
+        <!-- ACCOUNT SETTINGS: CHANGE USERNAME, EMAIL & PASSWORD -->
+        <div class="account-settings-card" id="accountSettingsCard">
+            <h4 class="sub-section-title" style="margin-top: 0;">Account Settings (Username, Email &amp; Password)</h4>
+            <form id="accountSettingsForm">
+                <div class="account-settings-grid">
+                    <div class="account-field">
+                        <label for="settingsUsername">Username</label>
+                        <input type="text" id="settingsUsername" placeholder="Username" required>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="settingsEmail">Registered Email (Receives Reset Codes)</label>
+                        <input type="email" id="settingsEmail" placeholder="Email address" required>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="settingsCurrentPassword">Current Password (Required to Save)</label>
+                        <div class="password-field-wrap">
+                            <input type="password" id="settingsCurrentPassword" placeholder="Enter current password" required>
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('settingsCurrentPassword', this)">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="account-field">
+                        <label for="settingsNewPassword">New Password (Optional)</label>
+                        <div class="password-field-wrap">
+                            <input type="password" id="settingsNewPassword" placeholder="Leave blank to keep current">
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('settingsNewPassword', this)">Show</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="account-save-row">
+                    <button type="submit" class="account-save-btn">Save Account Changes</button>
+                    <span id="accountSettingsStatus" aria-live="polite"></span>
+                </div>
+            </form>
+        </div>
+
+        <h4 class="sub-section-title">Client Enquiries Inbox</h4>
+        <div class="inbox-list" id="enquiriesList"></div>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    © <span id="year"></span> Pasumai Energy Pvt Ltd. All Rights Reserved.
+</footer>
+
+<!-- PROFILE POPUP -->
+<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <div class="profile-content">
+        <button class="close-modal" onclick="closeProfile()" aria-label="Close profile">×</button>
+        <div class="profile-photo-wrap" id="profilePhotoWrap">
+            <img id="profilePhoto" src="" alt="">
+        </div>
+        <h2 id="profileName"></h2>
+        <p id="profileRole"></p>
+        <p id="profileBio"></p>
+    </div>
+</div>
+
+<!-- DIRECTOR & SHAREHOLDER LOGIN / EMAILJS OTP FORGOT PASSWORD POPUP -->
+<div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-content">
+        <button class="close-modal" onclick="closeLoginModal()" aria-label="Close login">×</button>
+
+        <!-- SIGN IN VIEW -->
+        <div id="loginView" style="width: 100%;">
+            <h2 id="loginTitle">Leadership Portal</h2>
+            <p class="login-subtitle">Authorized Directors &amp; Shareholders Only</p>
+
+            <form class="login-form" id="leadershipLoginForm">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" autocomplete="username" placeholder="Username" required>
+
+                <label for="loginPassword">Password</label>
+                <div class="password-field-wrap">
+                    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('loginPassword', this)">Show</button>
+                </div>
+
+                <button type="submit" class="login-submit-btn">Sign In</button>
+                <p id="loginError" aria-live="polite"></p>
+
+                <div class="auth-link-row">
+                    <button type="button" class="auth-text-link" onclick="switchAuthView('forgot')">Forgot Password?</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- FORGOT PASSWORD VIEW (6-DIGIT EMAILJS VERIFICATION CODE) -->
+        <div id="forgotView" style="display: none; width: 100%;">
+            <h2>Reset Password</h2>
+            <p class="login-subtitle">Get a 6-digit verification code on your email</p>
+
+            <!-- STEP 1: REQUEST 6-DIGIT CODE -->
+            <form class="login-form" id="sendOtpForm">
+                <label for="forgotUsername">Username</label>
+                <input type="text" id="forgotUsername" placeholder="Username" required>
+
+                <label for="forgotEmail">Registered Email ID</label>
+                <input type="email" id="forgotEmail" placeholder="Enter your registered email" required>
+
+                <button type="submit" class="login-submit-btn" id="sendOtpBtn">Send 6-Digit Code</button>
+            </form>
+
+            <!-- STEP 2: ENTER 6-DIGIT CODE & NEW PASSWORD -->
+            <form class="login-form" id="verifyOtpResetForm" style="display: none;">
+                <label for="forgotOtpInput">6-Digit Verification Code</label>
+                <input type="text" id="forgotOtpInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code from email" required>
+
+                <label for="forgotNewPassword">New Password</label>
+                <div class="password-field-wrap">
+                    <input type="password" id="forgotNewPassword" placeholder="Enter new password (min 6 chars)" required>
+                    <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('forgotNewPassword', this)">Show</button>
+                </div>
+
+                <label for="forgotConfirmPassword">Confirm New Password</label>
+                <div class="password-field-wrap">
+                    <input type="password" id="forgotConfirmPassword" placeholder="Re-enter new password" required>
+                    <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('forgotConfirmPassword', this)">Show</button>
+                </div>
+
+                <button type="submit" class="login-submit-btn">Verify Code &amp; Reset Password</button>
+                <button type="button" class="secondary-action-btn" id="resendOtpBtn" onclick="resendVerificationCode()">Resend 6-Digit Code</button>
+            </form>
+
+            <p id="forgotStatus" aria-live="polite"></p>
+
+            <div class="auth-link-row">
+                <button type="button" class="auth-text-link" onclick="switchAuthView('login')">Back to Sign In</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* EMAILJS CONFIGURATION
+   Template variables expected by your EmailJS template:
+   {{to_email}}, {{to_name}}, {{passcode}}, {{expiry_minutes}}
+*/
+const EMAILJS_CONFIG = {
+    PUBLIC_KEY: "hNuexKhdJCi1WinTT",
+    SERVICE_ID: "service_61ct915",
+    TEMPLATE_ID: "template_8s8xid4"
+};
+
+if (window.emailjs && EMAILJS_CONFIG.PUBLIC_KEY) {
+    emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY });
+}
+
+/* NAVIGATION */
+
+const navButtons = document.querySelectorAll("nav button[data-panel]");
+const panels = document.querySelectorAll(".content-panel");
+const home = document.querySelector(".home-section");
+const navigation = document.getElementById("navigation");
+
+function showPanel(panelName) {
+    panels.forEach(panel => panel.classList.remove("active"));
+
+    if (panelName === "home") {
+        home.style.display = "flex";
+    } else {
+        home.style.display = "none";
+        document.getElementById(panelName).classList.add("active");
+    }
+
+    navButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.panel === panelName
+        );
+    });
+
+    navigation.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    syncLeadershipVisibility();
+}
+
+navButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        showPanel(button.dataset.panel);
+    });
+});
+
+/* MOBILE MENU */
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+    navigation.classList.toggle("open");
+});
+
+/* FACULTY PROFILE POPUP */
+
+function showProfile(name, role, bio = "Profile information will be added here.", cardElement = null) {
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("profileRole").textContent = role;
+    document.getElementById("profileBio").textContent = bio;
+
+    const photoWrap = document.getElementById("profilePhotoWrap");
+    const photoImg = document.getElementById("profilePhoto");
+    const cardImg = cardElement ? cardElement.querySelector("img") : null;
+
+    if (cardImg && cardImg.getAttribute("src")) {
+        photoImg.src = cardImg.getAttribute("src");
+        photoImg.alt = name;
+        photoWrap.style.display = "flex";
+    } else {
+        photoWrap.style.display = "none";
+    }
+
+    document.getElementById("profileModal").classList.add("show");
+}
+
+function closeProfile() {
+    document.getElementById("profileModal").classList.remove("show");
+}
+
+/* SHOW / HIDE PASSWORD TOGGLE */
+
+function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Hide";
+    } else {
+        input.type = "password";
+        btn.textContent = "Show";
+    }
+}
+
+/* DIRECTOR & SHAREHOLDER AUTHENTICATION, ACCOUNT MANAGEMENT & PORTAL */
+
+const ALLOWED_ROLES = new Set(["Director", "Shareholder"]);
+const ENQUIRIES_STORAGE_KEY = "pasumai_client_enquiries_v1";
+const SESSION_STORAGE_KEY = "pasumai_leadership_session_v1";
+const ACCOUNTS_STORAGE_KEY = "pasumai_leadership_accounts_v2";
+const OTP_EXPIRY_MS = 10 * 60 * 1000; // 10 minutes
+
+// Single-word default usernames + registered emails for Directors and Shareholders
+const DEFAULT_LEADERSHIP_ACCOUNTS = [
+    {
+        id: "dir-ganesan",
+        username: "ganesan",
+        email: "ganesan@pasumaienergy.com",
+        password: "ganesan2026",
+        fullName: "Dr. Ganesan Pandian",
+        role: "Director"
+    },
+    {
+        id: "dir-florence",
+        username: "florence",
+        email: "florence@pasumaienergy.com",
+        password: "florence2026",
+        fullName: "Dr. J. Florence Gnana Poovathy",
+        role: "Director"
+    },
+    {
+        id: "dir-sujoy",
+        username: "sujoy",
+        email: "sujoy@pasumaienergy.com",
+        password: "sujoy2026",
+        fullName: "Dr. Sujoy Sarkar",
+        role: "Director"
+    },
+    {
+        id: "sh-sreekanth",
+        username: "sreekanth",
+        email: "sreekanth@pasumaienergy.com",
+        password: "sreekanth2026",
+        fullName: "Dr. Sreekanth Manavalla",
+        role: "Shareholder"
+    },
+    {
+        id: "sh-siva",
+        username: "siva",
+        email: "siva@pasumaienergy.com",
+        password: "siva2026",
+        fullName: "Dr. Siva Kumar",
+        role: "Shareholder"
+    },
+    {
+        id: "sh-buvanesh",
+        username: "buvanesh",
+        email: "buvanesh@pasumaienergy.com",
+        password: "buvanesh2026",
+        fullName: "Dr. C. Buvanesh",
+        role: "Shareholder"
+    },
+    {
+        id: "sh-sivanesan",
+        username: "sivanesan",
+        email: "sivanesan@pasumaienergy.com",
+        password: "sivanesan2026",
+        fullName: "Dr. Sivanesan",
+        role: "Shareholder"
+    }
+];
+
+let pendingOtpReset = null;
+
+function getLeadershipAccounts() {
+    try {
+        const raw = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
+        if (!raw) {
+            localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(DEFAULT_LEADERSHIP_ACCOUNTS));
+            return [...DEFAULT_LEADERSHIP_ACCOUNTS];
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+            localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(DEFAULT_LEADERSHIP_ACCOUNTS));
+            return [...DEFAULT_LEADERSHIP_ACCOUNTS];
+        }
+        return parsed;
+    } catch {
+        return [...DEFAULT_LEADERSHIP_ACCOUNTS];
+    }
+}
+
+function saveLeadershipAccounts(accounts) {
+    localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+}
+
+function getCurrentLeadershipSession() {
+    try {
+        const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !ALLOWED_ROLES.has(parsed.role) || !parsed.id) {
+            return null;
+        }
+        const account = getLeadershipAccounts().find(acc => acc.id === parsed.id);
+        if (!account || !ALLOWED_ROLES.has(account.role)) {
+            return null;
+        }
+        return account;
+    } catch {
+        return null;
+    }
+}
+
+function isAuthorizedLeadership() {
+    return Boolean(getCurrentLeadershipSession());
+}
+
+function resetAuthModalForms() {
+    pendingOtpReset = null;
+    document.getElementById("loginError").textContent = "";
+    document.getElementById("forgotStatus").textContent = "";
+    document.getElementById("leadershipLoginForm").reset();
+    document.getElementById("sendOtpForm").reset();
+    document.getElementById("verifyOtpResetForm").reset();
+    document.getElementById("sendOtpForm").style.display = "block";
+    document.getElementById("verifyOtpResetForm").style.display = "none";
+
+    ["loginPassword", "forgotNewPassword", "forgotConfirmPassword"].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.type = "password";
+    });
+    document.querySelectorAll("#loginModal .toggle-password-btn").forEach(btn => {
+        btn.textContent = "Show";
+    });
+}
+
+function switchAuthView(viewName) {
+    resetAuthModalForms();
+    const loginView = document.getElementById("loginView");
+    const forgotView = document.getElementById("forgotView");
+
+    if (viewName === "forgot") {
+        loginView.style.display = "none";
+        forgotView.style.display = "block";
+        document.getElementById("forgotUsername").focus();
+    } else {
+        forgotView.style.display = "none";
+        loginView.style.display = "block";
+        document.getElementById("loginUsername").focus();
+    }
+}
+
+function openLoginModal() {
+    switchAuthView("login");
+    document.getElementById("loginModal").classList.add("show");
+    document.getElementById("loginUsername").focus();
+}
+
+function closeLoginModal() {
+    document.getElementById("loginModal").classList.remove("show");
+}
+
+function handlePortalButtonClick() {
+    const session = getCurrentLeadershipSession();
+    if (session) {
+        showPanel("contact");
+        renderLeadershipPortal();
+        document.getElementById("leadershipRestrictedArea").scrollIntoView({ behavior: "smooth" });
+    } else {
+        openLoginModal();
+    }
+}
+
+function logoutLeadership() {
+    sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    document.getElementById("accountSettingsCard").classList.remove("open");
+    document.getElementById("toggleAccountBtn").classList.remove("active-tab");
+    syncLeadershipVisibility();
+}
+
+function toggleAccountSettings() {
+    const session = getCurrentLeadershipSession();
+    if (!session) return;
+
+    const card = document.getElementById("accountSettingsCard");
+    const btn = document.getElementById("toggleAccountBtn");
+    const willOpen = !card.classList.contains("open");
+
+    if (willOpen) {
+        document.getElementById("settingsUsername").value = session.username;
+        document.getElementById("settingsEmail").value = session.email || "";
+        document.getElementById("settingsCurrentPassword").value = "";
+        document.getElementById("settingsCurrentPassword").type = "password";
+        document.getElementById("settingsNewPassword").value = "";
+        document.getElementById("settingsNewPassword").type = "password";
+        document.getElementById("accountSettingsStatus").textContent = "";
+        card.querySelectorAll(".toggle-password-btn").forEach(b => (b.textContent = "Show"));
+        card.classList.add("open");
+        btn.classList.add("active-tab");
+    } else {
+        card.classList.remove("open");
+        btn.classList.remove("active-tab");
+    }
+}
+
+function syncLeadershipVisibility() {
+    const session = getCurrentLeadershipSession();
+    const restrictedEl = document.getElementById("leadershipRestrictedArea");
+    const listEl = document.getElementById("enquiriesList");
+    const portalBtn = document.getElementById("portalNavBtn");
+    const infoEl = document.getElementById("portalSessionInfo");
+
+    if (session && ALLOWED_ROLES.has(session.role)) {
+        restrictedEl.classList.add("visible");
+        restrictedEl.setAttribute("aria-hidden", "false");
+        portalBtn.textContent = `${session.fullName} (Portal)`;
+        portalBtn.classList.add("logged-in");
+        infoEl.textContent = `Signed in as ${session.fullName} (${session.role}) • Username: ${session.username}`;
+        renderLeadershipPortal();
+    } else {
+        restrictedEl.classList.remove("visible");
+        restrictedEl.setAttribute("aria-hidden", "true");
+        listEl.innerHTML = "";
+        infoEl.textContent = "";
+        portalBtn.textContent = "Leadership Login";
+        portalBtn.classList.remove("logged-in");
+    }
+}
+
+function getStoredEnquiries() {
+    try {
+        const raw = localStorage.getItem(ENQUIRIES_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveEnquiry(entry) {
+    const existing = getStoredEnquiries();
+    existing.unshift(entry);
+    localStorage.setItem(ENQUIRIES_STORAGE_KEY, JSON.stringify(existing));
+}
+
+function escapeHtml(text) {
+    const div = document.createElement("div");
+    div.textContent = text ?? "";
+    return div.innerHTML;
+}
+
+function renderEnquiriesInbox() {
+    const listEl = document.getElementById("enquiriesList");
+    if (!isAuthorizedLeadership()) {
+        listEl.innerHTML = "";
+        return;
+    }
+
+    const enquiries = getStoredEnquiries();
+    if (enquiries.length === 0) {
+        listEl.innerHTML = '<div class="empty-box">No client enquiries submitted yet.</div>';
+        return;
+    }
+
+    listEl.innerHTML = enquiries.map(item => `
+        <div class="enquiry-card">
+            <div class="enquiry-top">
+                <div class="enquiry-subject">${escapeHtml(item.subject)}</div>
+                <div class="enquiry-date">${escapeHtml(item.submittedAt)}</div>
+            </div>
+            <div class="enquiry-sender">
+                From: ${escapeHtml(item.name)} (${escapeHtml(item.email)})
+            </div>
+            <div class="enquiry-message">${escapeHtml(item.message)}</div>
+        </div>
+    `).join("");
+}
+
+function renderLeadershipPortal() {
+    if (!isAuthorizedLeadership()) return;
+    renderEnquiriesInbox();
+}
+
+function clearEnquiriesInbox() {
+    if (!isAuthorizedLeadership()) return;
+    localStorage.removeItem(ENQUIRIES_STORAGE_KEY);
+    renderEnquiriesInbox();
+}
+
+/* LOGIN SUBMIT */
+
+document.getElementById("leadershipLoginForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const username = document.getElementById("loginUsername").value.trim().replace(/\s+/g, " ").toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+    const errorEl = document.getElementById("loginError");
+
+    const accounts = getLeadershipAccounts();
+    const account = accounts.find(acc => acc.username.trim().replace(/\s+/g, " ").toLowerCase() === username);
+
+    if (!account || account.password !== password || !ALLOWED_ROLES.has(account.role)) {
+        errorEl.textContent = "Invalid username or password. Only authorized Directors and Shareholders can sign in.";
+        return;
+    }
+
+    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+        id: account.id,
+        role: account.role
+    }));
+
+    closeLoginModal();
+    showPanel("contact");
+    syncLeadershipVisibility();
+    document.getElementById("leadershipRestrictedArea").scrollIntoView({ behavior: "smooth" });
+});
+
+/* EMAILJS 6-DIGIT OTP GENERATION & SENDING */
+
+function generateSixDigitCode() {
+    if (window.crypto && window.crypto.getRandomValues) {
+        const array = new Uint32Array(1);
+        window.crypto.getRandomValues(array);
+        return String(100000 + (array[0] % 900000));
+    }
+    return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+async function dispatchVerificationEmail(account) {
+    const statusEl = document.getElementById("forgotStatus");
+    const sendBtn = document.getElementById("sendOtpBtn");
+    const resendBtn = document.getElementById("resendOtpBtn");
+
+    if (
+        !window.emailjs ||
+        !EMAILJS_CONFIG.PUBLIC_KEY ||
+        !EMAILJS_CONFIG.SERVICE_ID ||
+        !EMAILJS_CONFIG.TEMPLATE_ID
+    ) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "EmailJS is not configured yet. Add your Public Key, Service ID, and Template ID in EMAILJS_CONFIG.";
+        return false;
+    }
+
+    const code = generateSixDigitCode();
+    const expiresAt = Date.now() + OTP_EXPIRY_MS;
+
+    if (sendBtn) sendBtn.disabled = true;
+    if (resendBtn) resendBtn.disabled = true;
+    statusEl.style.color = "#174d30";
+    statusEl.textContent = `Sending 6-digit verification code to ${account.email}...`;
+
+    try {
+        await emailjs.send(
+            EMAILJS_CONFIG.SERVICE_ID,
+            EMAILJS_CONFIG.TEMPLATE_ID,
+            {
+                to_email: account.email,
+                to_name: account.fullName,
+                passcode: code,
+                expiry_minutes: "10"
+            },
+            { publicKey: EMAILJS_CONFIG.PUBLIC_KEY }
+        );
+
+        pendingOtpReset = {
+            accountId: account.id,
+            email: account.email,
+            code,
+            expiresAt
+        };
+
+        document.getElementById("sendOtpForm").style.display = "none";
+        document.getElementById("verifyOtpResetForm").style.display = "block";
+        document.getElementById("forgotOtpInput").focus();
+
+        statusEl.style.color = "#174d30";
+        statusEl.textContent = `6-digit verification code sent to ${account.email}. Valid for 10 minutes.`;
+        return true;
+    } catch (error) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "Failed to send verification email. Please verify your EmailJS keys and template settings.";
+        return false;
+    } finally {
+        if (sendBtn) sendBtn.disabled = false;
+        if (resendBtn) resendBtn.disabled = false;
+    }
+}
+
+/* STEP 1: SEND 6-DIGIT CODE TO EMAIL */
+
+document.getElementById("sendOtpForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const username = document.getElementById("forgotUsername").value.trim().replace(/\s+/g, " ").toLowerCase();
+    const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+    const statusEl = document.getElementById("forgotStatus");
+
+    const accounts = getLeadershipAccounts();
+    const account = accounts.find(
+        acc =>
+            ALLOWED_ROLES.has(acc.role) &&
+            acc.username.trim().replace(/\s+/g, " ").toLowerCase() === username &&
+            (acc.email || "").trim().toLowerCase() === email
+    );
+
+    if (!account) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "No Director or Shareholder account matched that username and email ID.";
+        return;
+    }
+
+    await dispatchVerificationEmail(account);
+});
+
+async function resendVerificationCode() {
+    if (!pendingOtpReset) return;
+    const account = getLeadershipAccounts().find(acc => acc.id === pendingOtpReset.accountId);
+    if (!account) return;
+    await dispatchVerificationEmail(account);
+}
+
+/* STEP 2: VERIFY 6-DIGIT CODE & RESET PASSWORD */
+
+document.getElementById("verifyOtpResetForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const enteredCode = document.getElementById("forgotOtpInput").value.trim();
+    const newPassword = document.getElementById("forgotNewPassword").value;
+    const confirmPassword = document.getElementById("forgotConfirmPassword").value;
+    const statusEl = document.getElementById("forgotStatus");
+
+    if (!pendingOtpReset) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "Please request a 6-digit verification code first.";
+        return;
+    }
+
+    if (Date.now() > pendingOtpReset.expiresAt) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "This verification code has expired. Click 'Resend 6-Digit Code'.";
+        return;
+    }
+
+    if (enteredCode !== pendingOtpReset.code) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "Invalid 6-digit verification code.";
+        return;
+    }
+
+    if (newPassword.length < 6) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "New password must be at least 6 characters long.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "New password and confirmation do not match.";
+        return;
+    }
+
+    const accounts = getLeadershipAccounts();
+    const accountIndex = accounts.findIndex(acc => acc.id === pendingOtpReset.accountId);
+    if (accountIndex === -1) return;
+
+    accounts[accountIndex].password = newPassword;
+    saveLeadershipAccounts(accounts);
+    pendingOtpReset = null;
+
+    event.target.reset();
+    document.getElementById("verifyOtpResetForm").style.display = "none";
+    document.getElementById("sendOtpForm").style.display = "block";
+    document.getElementById("sendOtpForm").reset();
+
+    statusEl.style.color = "#174d30";
+    statusEl.textContent = "Password reset successful! You can now sign in with your new password.";
+});
+
+/* ACCOUNT SETTINGS SUBMIT (CHANGE USERNAME, EMAIL & PASSWORD) */
+
+document.getElementById("accountSettingsForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const session = getCurrentLeadershipSession();
+    if (!session) return;
+
+    const newUsername = document.getElementById("settingsUsername").value.trim().replace(/\s+/g, " ");
+    const newEmail = document.getElementById("settingsEmail").value.trim().toLowerCase();
+    const currentPassword = document.getElementById("settingsCurrentPassword").value;
+    const newPassword = document.getElementById("settingsNewPassword").value;
+    const statusEl = document.getElementById("accountSettingsStatus");
+
+    if (!newUsername || !/^[A-Za-z0-9_ ]+$/.test(newUsername)) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "Username can contain letters, numbers, underscores, and spaces.";
+        return;
+    }
+
+    if (!newEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "Please enter a valid email address.";
+        return;
+    }
+
+    const accounts = getLeadershipAccounts();
+    const currentIndex = accounts.findIndex(acc => acc.id === session.id);
+    if (currentIndex === -1) return;
+
+    if (accounts[currentIndex].password !== currentPassword) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "Current password is incorrect.";
+        return;
+    }
+
+    const duplicateUser = accounts.some(
+        (acc, idx) => idx !== currentIndex && acc.username.trim().replace(/\s+/g, " ").toLowerCase() === newUsername.toLowerCase()
+    );
+    if (duplicateUser) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "That username is already used by another leader.";
+        return;
+    }
+
+    const duplicateEmail = accounts.some(
+        (acc, idx) => idx !== currentIndex && (acc.email || "").trim().toLowerCase() === newEmail
+    );
+    if (duplicateEmail) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "That email address is already registered to another leader.";
+        return;
+    }
+
+    if (newPassword && newPassword.length < 6) {
+        statusEl.style.color = "#b42318";
+        statusEl.textContent = "New password must be at least 6 characters long.";
+        return;
+    }
+
+    accounts[currentIndex].username = newUsername;
+    accounts[currentIndex].email = newEmail;
+    if (newPassword) {
+        accounts[currentIndex].password = newPassword;
+    }
+    saveLeadershipAccounts(accounts);
+
+    document.getElementById("settingsCurrentPassword").value = "";
+    document.getElementById("settingsNewPassword").value = "";
+    statusEl.style.color = "#174d30";
+    statusEl.textContent = "Account details updated successfully!";
+    syncLeadershipVisibility();
+});
+
+document.getElementById("profileModal").addEventListener("click", event => {
+    if (event.target.id === "profileModal") {
+        closeProfile();
+    }
+});
+
+document.getElementById("loginModal").addEventListener("click", event => {
+    if (event.target.id === "loginModal") {
+        closeLoginModal();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeProfile();
+        closeLoginModal();
+    }
+});
+
+/* VIDEO PLAYBACK */
+
+const video = document.getElementById("backgroundVideo");
+
+video.play().catch(() => {
+    // Some browsers require a user interaction before playback.
+});
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const subject = document.getElementById("contactSubject").value.trim();
+    const message = document.getElementById("contactMessage").value.trim();
+
+    saveEnquiry({
+        name,
+        email,
+        subject,
+        message,
+        submittedAt: new Date().toLocaleString()
+    });
+
+    document.getElementById("formStatus").textContent =
+        "Thank you. Your enquiry has been recorded for our leadership team.";
+    event.target.reset();
+
+    if (isAuthorizedLeadership()) {
+        renderLeadershipPortal();
+    }
+});
+
+/* FOOTER YEAR & INITIAL STATE */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+getLeadershipAccounts();
+syncLeadershipVisibility();
+</script>
+
+</body>
+</html>
